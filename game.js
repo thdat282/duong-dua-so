@@ -74,13 +74,15 @@
   // các nút đều ở cột giữa (remote hư nút trái, con trỏ không quay lại bên trái được)
   var BTN_PAUSE = { x: W / 2 - 74, y: 60, w: 64, h: 64 };
   var BTN_MUSIC = { x: W / 2 + 10, y: 60, w: 64, h: 64 };
-  // MENU_BTNS[menuIndex]: 0 = Số khởi đầu, 1 = CHƠI, 2 = Thu nhập
+  // MENU_BTNS[menuIndex]: 0 = Số khởi đầu, 1 = CHƠI, 2 = Thu nhập, 3 = Game khác
   var MENU_BTNS = [
-    { x: W / 2 - 190, y: 400, w: 380, h: 84 },
-    { x: W / 2 - 190, y: 270, w: 380, h: 112 },
-    { x: W / 2 - 190, y: 502, w: 380, h: 84 }
+    { x: W / 2 - 190, y: 380, w: 380, h: 76 },
+    { x: W / 2 - 190, y: 262, w: 380, h: 104 },
+    { x: W / 2 - 190, y: 470, w: 380, h: 76 },
+    { x: W / 2 - 190, y: 560, w: 380, h: 60 }
   ];
-  var MENU_ORDER = [1, 0, 2];   // thứ tự từ trên xuống: CHƠI, Số khởi đầu, Thu nhập
+  var MENU_ORDER = [1, 0, 2, 3];   // thứ tự từ trên xuống: CHƠI, Số khởi đầu, Thu nhập, Game khác
+  var OTHER_GAME = '../may-bay-so/';
   function menuMove(d) {
     var pos = MENU_ORDER.indexOf(menuIndex);
     pos = Math.max(0, Math.min(MENU_ORDER.length - 1, pos + d));
@@ -538,6 +540,10 @@
 
   function menuAction() {
     if (menuIndex === 1) { state = 'play'; beep(880, 0.1, 'triangle'); return; }
+    if (menuIndex === 3) {
+      try { window.location.href = OTHER_GAME; } catch (e) { /* bỏ qua */ }
+      return;
+    }
     var cost = menuIndex === 0 ? costStart() : costIncome();
     if (save.coins < cost) { beep(180, 0.15, 'square'); return; }
     save.coins -= cost;
@@ -923,19 +929,22 @@
   function button(x, y, w, h, title, sub, focused, enabled) {
     roundRect(x, y, w, h, 18, enabled ? (focused ? '#ffd23f' : '#2f6fd6') : '#7a8794',
       focused ? '#ffffff' : 'rgba(255,255,255,0.4)');
+    if (!sub) { text(title, x + w / 2, y + h / 2, 28, focused ? '#1b2a55' : '#ffffff'); return; }
     text(title, x + w / 2, y + h * 0.36, 30, focused ? '#1b2a55' : '#ffffff');
-    if (sub) text(sub, x + w / 2, y + h * 0.72, 26, focused ? '#1b2a55' : '#ffe066');
+    text(sub, x + w / 2, y + h * 0.72, 26, focused ? '#1b2a55' : '#ffe066');
   }
 
   function drawMenu() {
     // nền mờ cho cột nút dễ nhìn
-    roundRect(W / 2 - 220, 140, 440, 470, 26, 'rgba(10,30,70,0.35)');
+    roundRect(W / 2 - 220, 140, 440, 495, 26, 'rgba(10,30,70,0.35)');
     text('ĐƯỜNG ĐUA SỐ', W / 2, 180, 60, '#ffffff');
     text('Ăn số xanh • Né số đỏ lớn hơn mình', W / 2, 232, 24, '#ffffff');
     var b0 = MENU_BTNS[0], b1 = MENU_BTNS[1], b2 = MENU_BTNS[2];
     button(b1.x, b1.y, b1.w, b1.h, '▶ CHƠI', 'Bấm OK', menuIndex === 1, true);
     button(b0.x, b0.y, b0.w, b0.h, 'Số khởi đầu +5', costStart() + ' xu', menuIndex === 0, save.coins >= costStart());
     button(b2.x, b2.y, b2.w, b2.h, 'Thu nhập +10%', costIncome() + ' xu', menuIndex === 2, save.coins >= costIncome());
+    var b3 = MENU_BTNS[3];
+    button(b3.x, b3.y, b3.w, b3.h, 'Game khác: Máy Bay Số', '', menuIndex === 3, true);
     text('Dùng nút LÊN / XUỐNG dời con trỏ tới nút, rồi bấm OK', W / 2, 680, 26, '#ffffff');
   }
 
