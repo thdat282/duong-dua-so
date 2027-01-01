@@ -82,7 +82,7 @@
     { x: W / 2 - 190, y: 560, w: 380, h: 60 }
   ];
   var MENU_ORDER = [1, 0, 2, 3];   // thứ tự từ trên xuống: CHƠI, Số khởi đầu, Thu nhập, Game khác
-  var OTHER_GAME = '../may-bay-so/';
+  var OTHER_GAME = '../tro-choi/';
   function menuMove(d) {
     var pos = MENU_ORDER.indexOf(menuIndex);
     pos = Math.max(0, Math.min(MENU_ORDER.length - 1, pos + d));
@@ -944,7 +944,7 @@
     button(b0.x, b0.y, b0.w, b0.h, 'Số khởi đầu +5', costStart() + ' xu', menuIndex === 0, save.coins >= costStart());
     button(b2.x, b2.y, b2.w, b2.h, 'Thu nhập +10%', costIncome() + ' xu', menuIndex === 2, save.coins >= costIncome());
     var b3 = MENU_BTNS[3];
-    button(b3.x, b3.y, b3.w, b3.h, 'Game khác: Máy Bay Số', '', menuIndex === 3, true);
+    button(b3.x, b3.y, b3.w, b3.h, 'Danh sách game', '', menuIndex === 3, true);
     text('Dùng nút LÊN / XUỐNG dời con trỏ tới nút, rồi bấm OK', W / 2, 680, 26, '#ffffff');
   }
 
